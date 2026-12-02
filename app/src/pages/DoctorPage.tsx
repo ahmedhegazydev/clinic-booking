@@ -62,8 +62,9 @@ export default function DoctorPage() {
           handler: () => {
             book({ doctorId: id, startsAt: picked })
               .unwrap()
-              .then(async (appointment) => {
-                await scheduleReminder(appointment);
+              .then((appointment) => {
+                // Don't wait for the notification permission prompt: the patient may leave it open.
+                void scheduleReminder(appointment);
                 setPicked(null);
                 showToast({ message: 'تم الحجز. هنفكرك قبل الميعاد بساعة', duration: 2500, color: 'success' });
                 navigate('/appointments');
