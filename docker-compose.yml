@@ -1,0 +1,68 @@
+# Local stack: PostgreSQL + Strapi (CMS) + NestJS (API).
+# The mobile app runs on your machine / device and talks to the API on port 3100.
+# The secrets below are development defaults: set real values (e.g. in a root .env file) for anything shared.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: clinic
+      POSTGRES_DB: clinic
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic"]
+      interval: 5s
+      retries: 10
+
+  cms:
+    build: ./cms
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${STRAPI_APP_KEYS:-dev-key-1,dev-key-2}
+      API_TOKEN_SALT: ${STRAPI_API_TOKEN_SALT:-dev-api-token-salt}
+      ADMIN_JWT_SECRET: ${STRAPI_ADMIN_JWT_SECRET:-dev-admin-jwt-secret}
+      TRANSFER_TOKEN_SALT: ${STRAPI_TRANSFER_TOKEN_SALT:-dev-transfer-token-salt}
+      JWT_SECRET: ${STRAPI_JWT_SECRET:-dev-strapi-jwt-secret}
+      ENCRYPTION_KEY: ${STRAPI_ENCRYPTION_KEY:-dev-encryption-key}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: clinic
+      DATABASE_PASSWORD: clinic
+      API_WEBHOOK_URL: http://api:3100/cms/webhook
+      API_WEBHOOK_SECRET: ${CMS_WEBHOOK_SECRET:-dev-webhook-secret}
+    ports:
+      - "1337:1337"
+    volumes:
+      - uploads:/app/public/uploads
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+      cms:
+        condition: service_started
+    environment:
+      PORT: 3100
+      DATABASE_URL: postgresql://clinic:clinic@db:5432/clinic
+      JWT_SECRET: ${API_JWT_SECRET:-dev-api-jwt-secret-change-me}
+      CMS_URL: http://cms:1337
+      CMS_WEBHOOK_SECRET: ${CMS_WEBHOOK_SECRET:-dev-webhook-secret}
+      CLINIC_TIME_ZONE: Africa/Cairo
+      CORS_ORIGINS: http://localhost:5175,capacitor://localhost,https://localhost,http://localhost
+    ports:
+      - "3100:3100"
+
+volumes:
+  pgdata:
+  uploads:

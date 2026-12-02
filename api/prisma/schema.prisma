@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Patients who book appointments. Doctors, clinics and specialties live in Strapi (the CMS),
+// so they are referenced here by their Strapi document id.
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+}
+
+model Appointment {
+  id            Int               @id @default(autoincrement())
+  userId        Int
+  user          User              @relation(fields: [userId], references: [id])
+  doctorId      String // Strapi documentId
+  // Copied from the CMS at booking time, so the receipt doesn't change if the doctor's page does.
+  doctorName    String
+  specialtyName String
+  clinicName    String
+  clinicAddress String
+  fee           Decimal           @db.Decimal(10, 2)
+  startsAt      DateTime
+  endsAt        DateTime
+  status        AppointmentStatus @default(BOOKED)
+  // "<doctorId>@<startsAt ISO>" while BOOKED, NULL once cancelled. The UNIQUE index makes the
+  // database reject a second booking of the same slot, even when two requests arrive together.
+  slotKey       String?           @unique
+  createdAt     DateTime          @default(now())
+  cancelledAt   DateTime?
+
+  @@index([doctorId, startsAt])
+  @@index([userId, startsAt])
+}

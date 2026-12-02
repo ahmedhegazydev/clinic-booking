@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "doctors",
+  "info": {
+    "singularName": "doctor",
+    "pluralName": "doctors",
+    "displayName": "Doctor"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "bio": {
+      "type": "text"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "fee": {
+      "type": "decimal",
+      "required": true,
+      "min": 0
+    },
+    "slotMinutes": {
+      "type": "integer",
+      "required": true,
+      "default": 30,
+      "min": 10,
+      "max": 120
+    },
+    "specialty": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::specialty.specialty",
+      "inversedBy": "doctors"
+    },
+    "clinic": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::clinic.clinic",
+      "inversedBy": "doctors"
+    },
+    "workingHours": {
+      "type": "component",
+      "repeatable": true,
+      "component": "schedule.working-hours"
+    }
+  }
+}

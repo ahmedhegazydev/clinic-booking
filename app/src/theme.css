@@ -1,0 +1,170 @@
+:root {
+  --ion-color-primary: #0f766e;
+  --ion-color-primary-rgb: 15, 118, 110;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #0d685f;
+  --ion-color-primary-tint: #27847c;
+  --ion-font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 20px 16px 8px;
+}
+
+.specialty {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 4px;
+  border-radius: 14px;
+  border: 1px solid var(--ion-color-step-150, #e5e7eb);
+  background: var(--ion-background-color, #fff);
+  color: var(--ion-text-color, #111);
+  font: inherit;
+}
+
+.specialty ion-icon {
+  font-size: 28px;
+  color: var(--ion-color-primary);
+}
+
+.chips {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
+  color: var(--ion-color-primary);
+  font-weight: 700;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar.large {
+  width: 88px;
+  height: 88px;
+  font-size: 1.6rem;
+  margin: 0 auto 8px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-hero {
+  text-align: center;
+  padding: 20px 16px 4px;
+}
+
+.doctor-hero h1 {
+  font-size: 1.3rem;
+  margin: 4px 0;
+}
+
+.doctor-hero p {
+  margin: 2px 0;
+  color: var(--ion-color-medium);
+}
+
+.doctor-hero .fee {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.bio {
+  padding: 0 16px;
+  line-height: 1.7;
+}
+
+.days,
+.slots {
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px 8px;
+}
+
+.days {
+  overflow-x: auto;
+}
+
+.slots {
+  flex-wrap: wrap;
+}
+
+.day,
+.slot {
+  border: 1px solid var(--ion-color-step-200, #d1d5db);
+  background: var(--ion-background-color, #fff);
+  color: var(--ion-text-color, #111);
+  border-radius: 12px;
+  font: inherit;
+}
+
+.day {
+  min-width: 68px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.day span {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+}
+
+.slot {
+  padding: 10px 14px;
+  min-width: 88px;
+}
+
+.slot:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.day.selected,
+.slot.selected {
+  background: var(--ion-color-primary);
+  border-color: var(--ion-color-primary);
+  color: #fff;
+}
+
+.day.selected span {
+  color: #fff;
+}
+
+.article h1 {
+  font-size: 1.4rem;
+}
+
+.article p,
+.article li {
+  line-height: 1.8;
+}
+
+.article .cover {
+  width: 100%;
+  border-radius: 12px;
+}

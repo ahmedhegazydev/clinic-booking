@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">احجز دكتورك</string>
+    <string name="title_activity_main">احجز دكتورك</string>
+    <string name="package_name">com.ahmedhegazy.clinicbooking</string>
+    <string name="custom_url_scheme">com.ahmedhegazy.clinicbooking</string>
+</resources>
